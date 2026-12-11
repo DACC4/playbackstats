@@ -1,0 +1,17 @@
+.git
+.github
+node_modules
+.next
+.open-next
+.wrangler
+.vercel
+.env*
+.dev.vars*
+*.tsbuildinfo
+next-env.d.ts
+/images
+/tests
+/promo
+watch-history.json
+Dockerfile
+.dockerignore

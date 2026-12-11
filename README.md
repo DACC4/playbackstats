@@ -54,6 +54,32 @@ pnpm cf:build    # Build Cloudflare Worker bundle via OpenNext
 pnpm cf:preview  # Preview Cloudflare Worker locally
 ```
 
+## Self-host with Docker
+
+A Docker image is built and published to GitHub Container Registry on every push to `main` (and for `v*` tags) by `.github/workflows/docker-publish.yml`.
+
+```bash
+docker run -d --name playbackstats -p 3000:3000 --restart unless-stopped ghcr.io/dacc4/playbackstats:latest
+```
+
+Or with Docker Compose:
+
+```yaml
+services:
+  playbackstats:
+    image: ghcr.io/dacc4/playbackstats:latest
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    # environment:
+    #   TOAPIS_API_KEY: ...          # optional, enables AI Roast
+    #   TOAPIS_ROAST_MODEL: ...      # optional model override
+```
+
+The YouTube and Spotify analyzers, guides and sample previews work fully. Recap Plus (checkout, pass restore) depends on Cloudflare D1 and Email Sending and is unavailable in the Docker image. AI Roast works only when `TOAPIS_API_KEY` is set, and without D1 it has no rate limiting.
+
+To build locally: `docker build -t playbackstats .`
+
 ## Tech stack
 
 Next.js 16, React 19, TypeScript, Tailwind CSS, Radix UI, Recharts, Zod, `fflate` (with Web Workers for client-side archive parsing), and Cloudflare Workers via `@opennextjs/cloudflare` (plus D1 and Email Sending for optional Recap Plus features).
